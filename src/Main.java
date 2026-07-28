@@ -1,12 +1,12 @@
-import java.util.Date;
-import java.util.Calendar;
-import java.util.GregorianCalendar;import java.util.*;
+import java.util.*;
 import java.util.stream.Collectors;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
+        // ****************************** Task1 - A- *******************************************************//
+        System.out.println("********** Task1 - A - *************");
         Employee employee1 = new Employee("Haneen","Qaisi",1220201L,new GregorianCalendar(2004,Calendar.AUGUST,13).getTime(), Position.BE);
         Employee employee2 =  new Employee("Asma","Qaisi",116201L,new GregorianCalendar(1998,Calendar.DECEMBER,10).getTime(), Position.FE);
         Employee employee3 =  new Employee("Mohammad","Qaisi",120201L,new GregorianCalendar(2001,Calendar.APRIL,6).getTime(), Position.QA);
@@ -20,19 +20,6 @@ public class Main {
         employeeList.add(employee3);
         employeeList.add(employee4);
 
-/*
-         List<String> employeeNames = employeeList.stream().map(employee -> employee.firstName).collect(Collectors.toList());
-        System.out.println(employeeNames);
-
-        List<Employee> filteredEmployees = employeeList.stream().filter( employee -> employee.position == Position.BE).collect(Collectors.toList());
-        System.out.println(filteredEmployees);
-
-        List<Employee> filterWithH = employeeList.stream().filter(employee -> employee.firstName.startsWith("H")).collect(Collectors.toList());
-        System.out.println(filterWithH);
-
-        List<Employee> filterWithIDs1 = employeeList.stream().filter(employee -> String.valueOf(employee.employeeId).startsWith("1")).collect(Collectors.toList());
-        System.out.println(filterWithIDs1);
-*/
 
         //Task1 -A -1-
         String idEmployees = employeeList.stream().map(employee -> String.valueOf(employee.employeeId)).collect(Collectors.joining(","));
@@ -40,12 +27,7 @@ public class Main {
 
 
         //Task1 -A -2-
-        Map<Long,Employee> employeeMap = new HashMap<>();
 
-        employeeMap.put(employee1.employeeId,employee1);
-        employeeMap.put(employee2.employeeId,employee2);
-        employeeMap.put(employee1.employeeId,employee3);
-        employeeMap.put(employee1.employeeId,employee4);
 
         Map<Long,Employee> employeeMap2 = employeeList.stream().collect(Collectors.toMap(employee -> employee.employeeId , employee -> employee));
         System.out.println(employeeMap2);
@@ -62,29 +44,12 @@ public class Main {
         Card card2 = new Card("C2","FP200",new GregorianCalendar(2022,Calendar.DECEMBER,10).getTime());
         Card card3 = new Card("C3","FP100",new GregorianCalendar(2020,Calendar.FEBRUARY,3).getTime());
 
-/*
-        if(card1.expiryDate.after(card2.expiryDate)){
-            System.out.println(card1);
-        }
-        else {
-            System.out.println(card2);
-        }*/
 
         List<Card> cardList = new ArrayList<>();
 
         cardList.add(card1);
         cardList.add(card2);
         cardList.add(card3);
-        System.out.println(cardList);
-
-        Map<String,Card> cardMap = new HashMap<>();
-
-        cardMap.put(card1.fingerprint,card1);
-        cardMap.put(card2.fingerprint,card2);
-        cardMap.put(card3.fingerprint,card3);
-
-
-      //  System.out.println(cardMap);
 
 
         Map<String,Card> newestCardsByFingerprint=
@@ -99,6 +64,50 @@ public class Main {
 
 
 
+        // ****************************** Task2 *******************************************************//
+        System.out.println("********** Task2 *************");
+        SalaryCalculator backendCalculator =employee -> calculateBackendSalary(employee);
+        SalaryCalculator frontendCalculator =employee -> calculateFrontendSalary(employee);
+        SalaryCalculator qaCalculator =employee -> calculateQaSalary(employee);
+        SalaryCalculator hrCalculator =employee -> calculateHrSalary(employee);
+
+
+        Map<Position, SalaryCalculator> salaryCalculators = new HashMap<>();
+        salaryCalculators.put(Position.BE, backendCalculator);
+        salaryCalculators.put(Position.FE, frontendCalculator);
+        salaryCalculators.put(Position.QA, qaCalculator);
+        salaryCalculators.put(Position.HR, hrCalculator);
+
+
+        employeeList.forEach(employee -> {
+            SalaryCalculator employeeCalculator = salaryCalculators.get(employee.position);
+            double salary = employeeCalculator.calculate(employee);
+            System.out.println(employee.firstName + " salary = " + salary);
+
+        });
+
+
 
     }
+
+
+
+    static double calculateBackendSalary(Employee employee) {
+        return 1000;
+    }
+
+    static double calculateFrontendSalary(Employee employee) {
+        return 950;
+    }
+
+    static double calculateQaSalary(Employee employee) {
+        return 900;
+    }
+
+    static double calculateHrSalary(Employee employee) {
+        return 850;
+    }
+
+
+
 }
