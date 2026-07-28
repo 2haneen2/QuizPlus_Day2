@@ -7,7 +7,19 @@ public class Main {
     public static void main(String[] args) {
         // ****************************** Task1 - A- *******************************************************//
         System.out.println("********** Task1 - A - *************");
-        List<Employee> employeeList = getEmployeeList();
+        Employee employee1 = new Employee("Haneen","Qaisi",1220201L,new GregorianCalendar(2004,Calendar.AUGUST,13).getTime(), Position.BE);
+        Employee employee2 =  new Employee("Asma","Qaisi",116201L,new GregorianCalendar(1998,Calendar.DECEMBER,10).getTime(), Position.FE);
+        Employee employee3 =  new Employee("Mohammad","Qaisi",120201L,new GregorianCalendar(2001,Calendar.APRIL,6).getTime(), Position.QA);
+        Employee employee4 =  new Employee("Yousef","Qaisi",125201L,new GregorianCalendar(2008,Calendar.JANUARY,27).getTime(), Position.HR);
+
+
+        List<Employee> employeeList = new ArrayList<>();
+
+        employeeList.add(employee1);
+        employeeList.add(employee2);
+        employeeList.add(employee3);
+        employeeList.add(employee4);
+
 
         //Task1 -A -1-
         String idEmployees = employeeList.stream().map(employee -> String.valueOf(employee.employeeId)).collect(Collectors.joining(","));
@@ -51,21 +63,51 @@ public class Main {
         System.out.println(newestCardsByFingerprint);
 
 
+
+        // ****************************** Task2 *******************************************************//
+        System.out.println("********** Task2 *************");
+        SalaryCalculator backendCalculator =employee -> calculateBackendSalary(employee);
+        SalaryCalculator frontendCalculator =employee -> calculateFrontendSalary(employee);
+        SalaryCalculator qaCalculator =employee -> calculateQaSalary(employee);
+        SalaryCalculator hrCalculator =employee -> calculateHrSalary(employee);
+
+
+        Map<Position, SalaryCalculator> salaryCalculators = new HashMap<>();
+        salaryCalculators.put(Position.BE, backendCalculator);
+        salaryCalculators.put(Position.FE, frontendCalculator);
+        salaryCalculators.put(Position.QA, qaCalculator);
+        salaryCalculators.put(Position.HR, hrCalculator);
+
+
+        employeeList.forEach(employee -> {
+            SalaryCalculator employeeCalculator = salaryCalculators.get(employee.position);
+            double salary = employeeCalculator.calculate(employee);
+            System.out.println(employee.firstName + " salary = " + salary);
+
+        });
+
+
+
     }
 
-    private static List<Employee> getEmployeeList() {
-        Employee employee1 = new Employee("Haneen","Qaisi",1220201L,new GregorianCalendar(2004,Calendar.AUGUST,13).getTime(), Position.BE);
-        Employee employee2 =  new Employee("Asma","Qaisi",116201L,new GregorianCalendar(1998,Calendar.DECEMBER,10).getTime(), Position.FE);
-        Employee employee3 =  new Employee("Mohammad","Qaisi",120201L,new GregorianCalendar(2001,Calendar.APRIL,6).getTime(), Position.QA);
-        Employee employee4 =  new Employee("Yousef","Qaisi",125201L,new GregorianCalendar(2008,Calendar.JANUARY,27).getTime(), Position.HR);
 
 
-        List<Employee> employeeList = new ArrayList<>();
-
-        employeeList.add(employee1);
-        employeeList.add(employee2);
-        employeeList.add(employee3);
-        employeeList.add(employee4);
-        return employeeList;
+    static double calculateBackendSalary(Employee employee) {
+        return 1000;
     }
+
+    static double calculateFrontendSalary(Employee employee) {
+        return 950;
+    }
+
+    static double calculateQaSalary(Employee employee) {
+        return 900;
+    }
+
+    static double calculateHrSalary(Employee employee) {
+        return 850;
+    }
+
+
+
 }
